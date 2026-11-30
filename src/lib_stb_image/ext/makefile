@@ -1,5 +1,5 @@
 .PHONY: all
-all: clean stb_image.a
+all: stb_image.a
 
 stb_image.a: 	stb_image.o
 							ar rcs stb_image.a stb_image.o

@@ -8,3 +8,12 @@
 /shard.lock
 .editorconfig
 .DS_Store
+
+/docs/
+/.crystal/
+/shard.override.yml
+*.dwarf
+*.dSYM/
+**/.DS_Store
+*.a
+*.o

@@ -19,15 +19,30 @@ shards install
 
 ## Usage
 
+Garnet callers can use `Garnet::Graphics::STBDecoder` from `garnet-graphics-stb`
+to get a managed RGBA8 image and enforce encoded and decoded size limits. Direct
+FFI callers own the allocation returned by `LibSTBImage.load`. Check for a null
+pointer and release successful results with `LibSTBImage.image_free` after the
+last consumer has finished reading them. A Crystal slice of these bytes borrows
+the allocation and is valid only until it is freed.
+
 ```crystal
 require "lib_stb_image"
 
-# image_data is a pointer to the raw bytes of the image - perfect for OpenGL!
-image_data = LibSTBImage.load("path/to/image/file", out width, out height, out number_of_channels, LibSTBImage::Channels::Default)
-puts "image width: #{width}"
-puts "image height: #{height}"
-puts "number of channels in the image: #{number_of_channels}"
+image_data = LibSTBImage.load("path/to/image/file", out width, out height, out source_channels, LibSTBImage::Channels::Default)
+raise IO::Error.new("Could not decode image") if image_data.null?
+
+begin
+  puts "#{width} × #{height} pixels with #{source_channels} source channels"
+ensure
+  LibSTBImage.image_free(image_data.as(Void*))
+end
 ```
+
+Specify a non-default output channel count to request conversion. The output
+parameter *source_channels* describes the encoded image's channels. See the
+[stb_image API comments](https://github.com/nothings/stb/blob/master/stb_image.h)
+for the native function contracts.
 
 ## Contributing
 
