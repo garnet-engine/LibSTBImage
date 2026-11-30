@@ -27,4 +27,4 @@ jobs:
         run: cd src/lib_stb_image/ext && make
 
       - name: Run specs
-        run: crystal spec
+        run: CRYSTAL_PATH="src:$(crystal env CRYSTAL_PATH)" crystal spec
