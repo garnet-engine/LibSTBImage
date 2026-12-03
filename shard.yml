@@ -5,7 +5,7 @@ authors:
   - Caleb Uriah Harrison <calebuharrison@gmail.com>
 
 scripts:
-  postinstall: cd src/lib_stb_image/ext && make
+  postinstall: make -C src/lib_stb_image/ext
 
 crystal: 0.23.1
 

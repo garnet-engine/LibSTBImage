@@ -17,6 +17,17 @@ Install your dependencies:
 shards install
 ```
 
+### Native library
+
+The shard's postinstall (`make -C src/lib_stb_image/ext`) compiles
+`stb_image.c` into a static library that the bindings link:
+
+- **macOS / Linux:** `stb_image.a`, built with the system C compiler and `ar`.
+- **Windows (x64, MSVC):** `stb_image.lib`, built with `cl` and `lib` against
+  the dynamic CRT (`/MD`), as Crystal's `link.exe` expects. Run it from a
+  Developer Command Prompt (or after `vcvars64.bat`) with GNU make on `PATH`
+  (`choco install make`, or MSYS2's `pacman -S make`).
+
 ## Usage
 
 Garnet callers can use `Garnet::Graphics::STBDecoder` from `garnet-graphics-stb`
